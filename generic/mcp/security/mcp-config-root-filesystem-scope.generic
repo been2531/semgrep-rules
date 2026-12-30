@@ -1,0 +1,5 @@
+# ruleid: mcp-config-root-filesystem-scope
+"allowedDirectories": ["/"]
+
+# ok: mcp-config-root-filesystem-scope
+"allowedDirectories": ["/home/user/project"]
