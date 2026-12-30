@@ -1,0 +1,26 @@
+rules:
+- id: mcp-config-pipe-to-shell
+  languages:
+  - generic
+  severity: ERROR
+  message: Download piped directly into a shell in an MCP/agent config command. Pin the artifact, verify
+    its checksum, and run it as a separate step.
+  pattern-regex: (?i)\b(curl|wget)\b[^|\n]*\|\s*(sh|bash|zsh)\b
+  metadata:
+    category: security
+    technology:
+    - mcp
+    - ai-agents
+    confidence: HIGH
+    likelihood: MEDIUM
+    impact: HIGH
+    references:
+    - https://github.com/been2531/mcp-airlock
+    cwe:
+    - 'CWE-494: Download of Code Without Integrity Check'
+    owasp:
+    - A08:2021 - Software and Data Integrity Failures
+    subcategory:
+    - audit
+    vulnerability_class:
+    - Code Injection
