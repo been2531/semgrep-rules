@@ -1,0 +1,26 @@
+rules:
+- id: mcp-config-root-filesystem-scope
+  languages:
+  - generic
+  severity: ERROR
+  message: Filesystem scope appears to be the root directory. Restrict the MCP server to the project workspace
+    instead of "/".
+  pattern-regex: '["'']/(["'']|\s*[,}\]])'
+  metadata:
+    category: security
+    technology:
+    - mcp
+    - ai-agents
+    confidence: MEDIUM
+    likelihood: MEDIUM
+    impact: HIGH
+    references:
+    - https://github.com/been2531/mcp-airlock
+    cwe:
+    - 'CWE-732: Incorrect Permission Assignment for Critical Resource'
+    owasp:
+    - A01:2021 - Broken Access Control
+    subcategory:
+    - audit
+    vulnerability_class:
+    - Insecure Configuration
