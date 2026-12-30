@@ -1,0 +1,5 @@
+# ruleid: mcp-config-wildcard-env-passthrough
+"env": "*"
+
+# ok: mcp-config-wildcard-env-passthrough
+"env": {"API_KEY": "${API_KEY}"}
