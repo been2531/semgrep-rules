@@ -1,0 +1,26 @@
+rules:
+- id: mcp-config-recursive-force-delete
+  languages:
+  - generic
+  severity: ERROR
+  message: Recursive force delete in an MCP/agent config command. Scope deletes to an explicit workspace
+    path instead of a recursive force flag.
+  pattern-regex: (?i)\brm\s+-[a-z]*r[a-z]*f\b|\brm\s+-[a-z]*f[a-z]*r\b
+  metadata:
+    category: security
+    technology:
+    - mcp
+    - ai-agents
+    confidence: HIGH
+    likelihood: LOW
+    impact: HIGH
+    references:
+    - https://github.com/been2531/mcp-airlock
+    cwe:
+    - 'CWE-73: External Control of File Name or Path'
+    owasp:
+    - A05:2021 - Security Misconfiguration
+    subcategory:
+    - audit
+    vulnerability_class:
+    - Insecure Configuration
