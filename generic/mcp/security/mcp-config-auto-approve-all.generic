@@ -1,0 +1,8 @@
+# ruleid: mcp-config-auto-approve-all
+"autoApprove": ["*"]
+
+# ruleid: mcp-config-auto-approve-all
+"alwaysAllow": true
+
+# ok: mcp-config-auto-approve-all
+"autoApprove": ["read_file"]
