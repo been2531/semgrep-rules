@@ -1,0 +1,26 @@
+rules:
+- id: mcp-config-wildcard-env-passthrough
+  languages:
+  - generic
+  severity: WARNING
+  message: All environment variables passed through to a tool/server. Pass an explicit allowlist so unrelated
+    secrets never reach the MCP server.
+  pattern-regex: (?i)["']env["']\s*:\s*["']\*["']|envPassthrough\s*[:=]\s*true
+  metadata:
+    category: security
+    technology:
+    - mcp
+    - ai-agents
+    confidence: HIGH
+    likelihood: MEDIUM
+    impact: MEDIUM
+    references:
+    - https://github.com/been2531/mcp-airlock
+    cwe:
+    - 'CWE-526: Exposure of Sensitive Information Through Environmental Variables'
+    owasp:
+    - A05:2021 - Security Misconfiguration
+    subcategory:
+    - audit
+    vulnerability_class:
+    - Insecure Configuration
