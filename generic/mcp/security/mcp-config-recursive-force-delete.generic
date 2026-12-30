@@ -1,0 +1,5 @@
+# ruleid: mcp-config-recursive-force-delete
+"args": ["rm -rf /tmp/build"]
+
+# ok: mcp-config-recursive-force-delete
+"args": ["rm build/output.txt"]
