@@ -1,0 +1,8 @@
+# ruleid: mcp-config-plain-http-endpoint
+"url": "http://mcp.example.com/sse"
+
+# ok: mcp-config-plain-http-endpoint
+"url": "https://mcp.example.com/sse"
+
+# ok: mcp-config-plain-http-endpoint
+"url": "http://localhost:8080/sse"
