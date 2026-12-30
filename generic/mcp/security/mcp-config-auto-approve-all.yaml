@@ -1,0 +1,26 @@
+rules:
+- id: mcp-config-auto-approve-all
+  languages:
+  - generic
+  severity: WARNING
+  message: Tools auto-approved without per-action review. Auto-approve only named read-only tools, never
+    a wildcard or blanket true.
+  pattern-regex: (?i)["']?(autoApprove|alwaysAllow|auto_approve)["']?\s*[:=]\s*(\[?\s*["']\*["']|true)
+  metadata:
+    category: security
+    technology:
+    - mcp
+    - ai-agents
+    confidence: HIGH
+    likelihood: MEDIUM
+    impact: MEDIUM
+    references:
+    - https://github.com/been2531/mcp-airlock
+    cwe:
+    - 'CWE-862: Missing Authorization'
+    owasp:
+    - A01:2021 - Broken Access Control
+    subcategory:
+    - audit
+    vulnerability_class:
+    - Insecure Configuration
